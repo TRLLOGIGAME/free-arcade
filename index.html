@@ -338,14 +338,25 @@ categories.forEach(button => {
   });
 });
 
-// Game chưa được liên kết sẽ thông báo.
+
+// Kết nối game với website
 document.querySelectorAll(".game").forEach(game => {
-  game.querySelector(".play").addEventListener("click", () => {
-    alert("Game này chưa được cài đặt!");
+  const playButton = game.querySelector(".play");
+
+  if (!playButton) return;
+
+  playButton.addEventListener("click", () => {
+    const gameName = game.innerText.toLowerCase();
+
+    if (gameName.includes("haunted rings")) {
+      window.location.href = "games/haunted-rings/index.html";
+    } else {
+      alert("Game này chưa được cài đặt!");
+    }
   });
 });
+
 </script>
 
 </body>
 </html>
-

@@ -1,1 +1,351 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>NOVA ARCADE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090d18;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #20283a;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #65eaff;
+}
+
+.logo span {
+  color: #a78bfa;
+}
+
+.menu {
+  color: #aab4c8;
+  font-size: 13px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 22px 16px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#18294c,#301b4c);
+  padding: 28px 22px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  border: 1px solid #394a72;
+}
+
+.hero small {
+  color: #65eaff;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: 30px;
+  margin: 13px 0;
+}
+
+.hero p {
+  color: #c0cbe0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #303c54;
+  background: #151e30;
+  color: white;
+  margin: 22px 0;
+  font-size: 15px;
+  outline: none;
+}
+
+.search:focus {
+  border-color: #65eaff;
+}
+
+h2 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+}
+
+.category {
+  background: #182236;
+  border: 1px solid #303c54;
+  color: #dce6f8;
+  border-radius: 20px;
+  padding: 10px 15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.category.active {
+  background: #254c69;
+  border-color: #65eaff;
+  color: #65eaff;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+
+.game {
+  background: #141d2e;
+  border: 1px solid #27344c;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.game:active {
+  transform: scale(.97);
+}
+
+.cover {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  background: linear-gradient(135deg,#173c55,#29204e);
+}
+
+.game:nth-child(2) .cover {
+  background: linear-gradient(135deg,#45234f,#172c4a);
+}
+
+.game:nth-child(3) .cover {
+  background: linear-gradient(135deg,#174b43,#20294e);
+}
+
+.game:nth-child(4) .cover {
+  background: linear-gradient(135deg,#594020,#28204e);
+}
+
+.info {
+  padding: 12px;
+}
+
+.info h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.info p {
+  font-size: 12px;
+  color: #9eabc0;
+}
+
+.play {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #243d59;
+  color: #65eaff;
+  font-weight: bold;
+}
+
+.empty {
+  grid-column: 1/-1;
+  color: #9eabc0;
+  text-align: center;
+  padding: 30px 0;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #75839c;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NOVA<span> ARCADE</span></div>
+  <div class="menu">GAME CENTER</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <small>WELCOME TO NOVA</small>
+  <h1>PLAY. EXPLORE. REPEAT.</h1>
+  <p>Khám phá thế giới game HTML5.
+  Chọn trò chơi yêu thích và bắt đầu ngay!</p>
+</section>
+
+<input
+  class="search"
+  id="search"
+  type="search"
+  placeholder="🔍 Tìm kiếm trò chơi..."
+>
+
+<h2>Khám phá thể loại</h2>
+
+<div class="categories">
+  <button class="category active" data-category="all">Tất cả</button>
+  <button class="category" data-category="arcade">Arcade</button>
+  <button class="category" data-category="puzzle">Puzzle</button>
+  <button class="category" data-category="action">Action</button>
+</div>
+
+<h2>Game nổi bật</h2>
+
+<div class="games" id="games">
+
+  <article class="game" data-category="arcade"
+    data-name="Haunted Rings">
+    <div class="cover">🌀</div>
+    <div class="info">
+      <h3>Haunted Rings</h3>
+      <p>Arcade · Kỹ năng</p>
+      <button class="play">CHƠI NGAY</button>
+    </div>
+  </article>
+
+  <article class="game" data-category="puzzle"
+    data-name="Brain Puzzle">
+    <div class="cover">🧩</div>
+    <div class="info">
+      <h3>Brain Puzzle</h3>
+      <p>Puzzle · Trí tuệ</p>
+      <button class="play">CHƠI NGAY</button>
+    </div>
+  </article>
+
+  <article class="game" data-category="action"
+    data-name="Space Fighter">
+    <div class="cover">🚀</div>
+    <div class="info">
+      <h3>Space Fighter</h3>
+      <p>Action · Không gian</p>
+      <button class="play">CHƠI NGAY</button>
+    </div>
+  </article>
+
+  <article class="game" data-category="arcade"
+    data-name="Neon Ball">
+    <div class="cover">🔮</div>
+    <div class="info">
+      <h3>Neon Ball</h3>
+      <p>Arcade · Phản xạ</p>
+      <button class="play">CHƠI NGAY</button>
+    </div>
+  </article>
+
+</div>
+
+<footer>
+  © 2026 NOVA ARCADE<br>
+  A WORLD OF HTML5 GAMES
+</footer>
+
+</main>
+
+<script>
+const search = document.getElementById("search");
+const games = [...document.querySelectorAll(".game")];
+const categories = [...document.querySelectorAll(".category")];
+
+let currentCategory = "all";
+
+function filterGames() {
+  const keyword = search.value.toLowerCase();
+
+  let count = 0;
+
+  games.forEach(game => {
+    const name = game.dataset.name.toLowerCase();
+
+    const matchesName = name.includes(keyword);
+    const matchesCategory =
+      currentCategory === "all" ||
+      game.dataset.category === currentCategory;
+
+    const visible = matchesName && matchesCategory;
+
+    game.style.display = visible ? "" : "none";
+
+    if (visible) count++;
+  });
+
+  const old = document.querySelector(".empty");
+
+  if (old) old.remove();
+
+  if (count === 0) {
+    const message = document.createElement("div");
+    message.className = "empty";
+    message.textContent = "Không tìm thấy trò chơi.";
+    document.getElementById("games").appendChild(message);
+  }
+}
+
+search.addEventListener("input", filterGames);
+
+categories.forEach(button => {
+  button.addEventListener("click", () => {
+    categories.forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+
+    currentCategory = button.dataset.category;
+    filterGames();
+  });
+});
+
+// Game chưa được liên kết sẽ thông báo.
+document.querySelectorAll(".game").forEach(game => {
+  game.querySelector(".play").addEventListener("click", () => {
+    alert("Game này chưa được cài đặt!");
+  });
+});
+</script>
+
+</body>
+</html>
+
